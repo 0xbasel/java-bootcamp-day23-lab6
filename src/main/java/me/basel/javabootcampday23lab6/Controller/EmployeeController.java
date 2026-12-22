@@ -31,6 +31,10 @@ public class EmployeeController {
             return ResponseEntity.status(400).body(message);
         }
 
+        if (employee.isOnLeave()) {
+            return ResponseEntity.status(400).body(new ApiResponse("Employee on leave must be initialized as false"));
+        }
+
         employees.put(employee.getId(), employee);
         return ResponseEntity.status(200).body(new ApiResponse("Employee added successfully"));
     }

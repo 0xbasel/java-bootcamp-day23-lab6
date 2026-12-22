@@ -36,7 +36,6 @@ public class Employee {
     @Pattern(regexp = "^(supervisor|coordinator)$")
     private String position;
 
-    @AssertFalse(message = "On leave must be false initially")
     private boolean onLeave;
 
     @NotNull
