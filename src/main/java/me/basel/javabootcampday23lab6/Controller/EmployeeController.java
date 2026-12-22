@@ -31,6 +31,10 @@ public class EmployeeController {
             return ResponseEntity.status(400).body(message);
         }
 
+        if (employees.containsKey(employee.getId())) {
+            return ResponseEntity.status(400).body(new ApiResponse("Employee with that id already exists"));
+        }
+
         if (employee.isOnLeave()) {
             return ResponseEntity.status(400).body(new ApiResponse("Employee on leave must be initialized as false"));
         }
