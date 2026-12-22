@@ -46,6 +46,10 @@ public class EmployeeController {
             return ResponseEntity.status(400).body(message);
         }
 
+        if (!employees.containsKey(id)) {
+            return ResponseEntity.status(400).body(new ApiResponse("Employee not found with that id"));
+        }
+
         employees.put(id, employee);    // this will replace the old employee, since both shares the same id
         return ResponseEntity.status(200).body(new ApiResponse("Employee updated successfully"));
     }
