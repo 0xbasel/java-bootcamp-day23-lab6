@@ -60,7 +60,11 @@ public class EmployeeController {
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> deleteEmployee(@PathVariable String id) {
-        employees.remove(id);   // this will remove the employee if exists, no need to check manually if the employee exists
+        if (!employees.containsKey(id)) {
+            return ResponseEntity.status(400).body(new ApiResponse("Employee not found with that id"));
+        }
+
+        employees.remove(id);
         return ResponseEntity.status(200).body("Employee deleted successfully");
     }
 
